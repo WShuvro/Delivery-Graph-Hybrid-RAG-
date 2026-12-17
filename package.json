@@ -12,7 +12,7 @@
     "dev": "concurrently -k -n web,api -c cyan,magenta npm:dev:web npm:dev:api",
     "build": "tsc -p tsconfig.server.json && vite build",
     "start": "node dist/server/index.js",
-    "test": "tsx --test tests/bm25.test.ts tests/retrieve.test.ts tests/answer.test.ts tests/ingest.test.ts tests/store.test.ts",
+    "test": "tsx --test tests/bm25.test.ts tests/retrieve.test.ts tests/answer.test.ts tests/agent.test.ts tests/ingest.test.ts tests/store.test.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit"
   },
   "dependencies": {

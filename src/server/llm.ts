@@ -4,6 +4,14 @@ export function modelConfigured(): boolean {
   return Boolean(process.env.LLM_API_KEY && process.env.LLM_MODEL)
 }
 
+export function modelProvider(): 'gemini' | 'openai' | 'other' | null {
+  if (!modelConfigured()) return null
+  const base = (process.env.LLM_BASE_URL ?? 'https://api.openai.com/v1').toLowerCase()
+  if (base.includes('googleapis')) return 'gemini'
+  if (base.includes('openai.com')) return 'openai'
+  return 'other'
+}
+
 export function embeddingModel(): string | null {
   const model = process.env.EMBEDDING_MODEL?.trim()
   if (!model || !process.env.LLM_API_KEY) return null
@@ -29,7 +37,7 @@ export async function synthesize(question: string, passages: RankedPassage[]): P
         {
           role: 'system',
           content: [
-            'You are the delivery-record assistant for Delivery Graph.',
+            'You are the record agent for Delivery Graph. The knowledge map has already been searched.',
             'Answer only from the sources below. If they do not contain the answer, reply exactly: The delivery record does not contain that.',
             'Every factual sentence must end with one or more citation ids copied from the sources, in square brackets.',
             'Do not invent citation ids. Do not use a source you did not rely on.',

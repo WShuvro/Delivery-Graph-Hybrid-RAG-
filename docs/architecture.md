@@ -47,7 +47,7 @@ Each hop multiplies by 0.78. “Same project” is deliberately weak, so asking 
 
 The extractive composer picks sentences from the context pack that add query terms the previous sentence did not already cover. It does not paraphrase.
 
-If a model is configured, it receives the same pack and is told to cite passage ids. `verifyGrounding` then deletes unknown ids and drops any sentence left without a citation. If that leaves nothing, the extractive answer is kept and the response says why.
+If a model key is set, the record agent writes the second step. It is connected to this knowledge map: every question is searched first, and the model may use only the passages from that search. `verifyGrounding` deletes unknown ids and drops any sentence left without a citation. If the search itself is a refusal, the agent stops and the refusal is kept. If the model writes nothing citable, the extractive answer is kept and the response says why. Without a model key, the agent still searches, then copies sentences from those notes.
 
 ## Storage
 
@@ -68,7 +68,8 @@ The corpus uses ActiveCollab project names and an assumed delivery story, so the
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| GET | `/api/health` | process, model, embeddings |
+| GET | `/api/health` | process, model, record agent, embeddings |
+| POST | `/api/agent` | record agent: search the knowledge map, then a grounded answer |
 | GET | `/api/stats` | counts and projects |
 | GET | `/api/graph` | records and relationships, without document edges |
 | GET | `/api/nodes/:id` | dossier |

@@ -6,7 +6,8 @@ import { RESEARCH_QUESTIONS } from '../engine/questions.js'
 import type { AnswerResponse, CitationView, RetrievalResult } from '../engine/types.js'
 import { rankByVector } from '../engine/vector.js'
 import type { Store } from '../db/store.js'
-import { embedTexts, embeddingModel, modelConfigured, synthesize } from './llm.js'
+import { runRecordAgent } from './agent.js'
+import { embedTexts, embeddingModel, modelConfigured, modelProvider, synthesize } from './llm.js'
 
 const retrieveSchema = z.object({
   question: z.string().trim().min(3).max(500),
@@ -41,6 +42,8 @@ export function createApp(state: AppState) {
     c.json({
       ok: true,
       model: modelConfigured(),
+      provider: modelProvider(),
+      agent: 'record',
       embeddings: state.vectors.size > 0,
       embeddingError: state.embeddingError,
     }),
@@ -99,6 +102,21 @@ export function createApp(state: AppState) {
     if (!retrieval) return c.json({ error: 'That search expired. Run it again.' }, 404)
     const response = await answerFrom(state.kb, retrieval, parsed.data.prefer)
     return c.json(response)
+  })
+
+  app.post('/api/agent', async (c) => {
+    const parsed = retrieveSchema.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) return c.json({ error: 'Enter a question of at least 3 characters.' }, 400)
+    const projectId = parsed.data.projectId ?? null
+    const run = await runRecordAgent({
+      question: parsed.data.question,
+      projectId,
+      kb: state.kb,
+      denseFor: (question) => denseHits(state, question),
+      write: modelConfigured() ? synthesize : null,
+    })
+    state.store.saveRetrieval(run.retrieval)
+    return c.json(run)
   })
 
   app.post('/api/documents', async (c) => {

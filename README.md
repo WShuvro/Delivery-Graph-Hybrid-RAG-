@@ -35,12 +35,12 @@ npm start
 
 ## Model, optional
 
-Without a key, answers are composed by selecting sentences from the retrieved passages. With an OpenAI-compatible endpoint, the model may write the prose. Either way, a sentence with no real citation is dropped.
+Without a key, the record agent still searches the knowledge map and copies sentences from the notes it found. With a Gemini key, Gemini writes that second step. A sentence with no real citation is dropped either way.
 
 ```bash
-LLM_BASE_URL=https://api.openai.com/v1
+LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
 LLM_API_KEY=...
-LLM_MODEL=gpt-4o-mini
+LLM_MODEL=gemini-2.5-flash
 ```
 
 Set `EMBEDDING_MODEL` (for example `text-embedding-3-small`) to add a dense rank list. It is fused with BM25 and the graph. If it is unset, dense retrieval stays off and the trace says so.

@@ -28,7 +28,7 @@ export function EvaluateView() {
         <p className="kicker">Research questions</p>
         <h1>Check that the answers come from the notes.</h1>
         <p className="lede">
-          Press Run the set. A pass means the search found the note that contains the answer. Two questions have no note at all, such as a favorite tea. Those must refuse. A refusal on those two is a pass.
+          Press Run the set. These research questions test the search the record agent must run before it answers. A pass means that search found the note that contains the answer. Two questions have no note at all, such as a favorite tea. Those must refuse. A refusal on those two is a pass.
         </p>
       </div>
       <button className="primary" type="button" onClick={() => void run()} disabled={busy}>

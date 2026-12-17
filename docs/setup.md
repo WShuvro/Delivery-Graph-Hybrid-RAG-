@@ -14,15 +14,16 @@ The UI is http://127.0.0.1:5173 and proxies `/api` to http://127.0.0.1:8787 . UI
 
 `data/delivery.sqlite` is created on first launch. It is gitignored. Delete it to rebuild the seed. Changing `SEED_VERSION` in `src/engine/types.ts` also rebuilds it, which drops notes ingested on the previous version.
 
-Copy `.env.example` to `.env` only if you want a model. The app reads the environment from the process. `npm run dev` does not load `.env` by itself. On PowerShell:
+Copy `.env.example` to `.env` when you want Gemini to write the answer. The server reads `.env` on startup and does not commit it. On PowerShell you can also set the variables for one session:
 
 ```powershell
+$env:LLM_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
 $env:LLM_API_KEY = "..."
-$env:LLM_MODEL = "gpt-4o-mini"
+$env:LLM_MODEL = "gemini-2.5-flash"
 npm run dev
 ```
 
-Leave the variables unset to use extractive answers. That mode is what the tests cover, and it is enough for the demo.
+Leave the key empty to keep the search and copy sentences from the notes. The research questions under Evaluation test that search. Set the key when you want Gemini to write the answer after the search. Do not put the key in the repository.
 
 ## Production on one machine
 

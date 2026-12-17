@@ -1,7 +1,12 @@
-const CITATION = /\[([a-zA-Z0-9_-]+)\]/g
+const CITATION = /\[([a-zA-Z0-9_,\s-]+)\]/g
 
 export function citationIdsIn(text: string): string[] {
-  return [...text.matchAll(CITATION)].map((match) => match[1] ?? '').filter(Boolean)
+  return [...text.matchAll(CITATION)].flatMap((match) =>
+    (match[1] ?? '')
+      .split(/[\s,]+/)
+      .map((id) => id.trim())
+      .filter((id) => /^[a-zA-Z0-9_-]+$/.test(id)),
+  )
 }
 
 export function verifyGrounding(

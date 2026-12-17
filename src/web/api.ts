@@ -3,8 +3,24 @@ import type { AnswerResponse, EvalRow, NodeType, RetrievalResult } from '../engi
 export interface Health {
   ok: boolean
   model: boolean
+  provider: 'gemini' | 'openai' | 'other' | null
+  agent: string
   embeddings: boolean
   embeddingError: string | null
+}
+
+export interface AgentStep {
+  name: string
+  summary: string
+}
+
+export interface AgentResponse {
+  agent: 'record'
+  ran: boolean
+  reason: string | null
+  steps: AgentStep[]
+  retrieval: RetrievalResult
+  answer: AnswerResponse
 }
 
 export interface Stats {
@@ -83,6 +99,13 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
 
 export function retrieve(question: string, projectId: string | null) {
   return api<RetrievalResult>('/api/retrieve', {
+    method: 'POST',
+    body: JSON.stringify({ question, projectId }),
+  })
+}
+
+export function askAgent(question: string, projectId: string | null) {
+  return api<AgentResponse>('/api/agent', {
     method: 'POST',
     body: JSON.stringify({ question, projectId }),
   })

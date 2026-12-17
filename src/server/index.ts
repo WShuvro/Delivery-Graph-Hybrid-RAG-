@@ -1,12 +1,33 @@
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { openStore } from '../db/store.js'
 import { SEED_VERSION } from '../engine/types.js'
 import { KnowledgeBase } from '../engine/knowledge-base.js'
 import { buildCorpus } from '../seed/corpus.js'
 import { createApp, loadEmbeddings, type AppState } from './app.js'
+
+loadLocalEnv()
+
+function loadLocalEnv() {
+  const path = resolve('.env')
+  if (!existsSync(path)) return
+  for (const line of readFileSync(path, 'utf8').split(/\r?\n/)) {
+    const trimmed = line.trim()
+    if (!trimmed || trimmed.startsWith('#')) continue
+    const eq = trimmed.indexOf('=')
+    if (eq < 1) continue
+    const key = trimmed.slice(0, eq).trim()
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) continue
+    if (process.env[key]) continue
+    let value = trimmed.slice(eq + 1).trim()
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1)
+    }
+    process.env[key] = value
+  }
+}
 
 const dataPath = resolve(process.env.DATA_PATH ?? './data/delivery.sqlite')
 const store = openStore(dataPath)

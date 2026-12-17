@@ -48,6 +48,16 @@ test('a personal question about a known person still refuses', () => {
   assert.doesNotMatch(draft.text, /tea is/i)
 })
 
+test('grounding accepts several ids inside one pair of brackets', () => {
+  const checked = verifyGrounding(
+    'The content task id replaced the hash [doc-adr-021__0, doc-adr-018__0].',
+    new Set(['doc-adr-021__0', 'doc-adr-018__0']),
+  )
+  assert.deepEqual(checked.citationIds, ['doc-adr-021__0', 'doc-adr-018__0'])
+  assert.equal(checked.droppedSentences, 0)
+  assert.match(checked.text, /\[doc-adr-021__0\] \[doc-adr-018__0\]/)
+})
+
 test('grounding drops invented citations and uncited claims', () => {
   const checked = verifyGrounding(
     'The host sends a content task id. [doc-adr-021__0] The Dubai budget code is 44. [made-up] A second uncited claim arrived today.',
