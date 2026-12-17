@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1560" viewBox="0 0 2400 1560" role="img" aria-labelledby="title desc">
+  <title id="title">Delivery Graph system architecture</title>
+  <desc id="desc">A question is searched first. The answer may use only the passages saved for that search.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; }
+    .mono { font-family: Consolas, "Courier New", monospace; }
+  </style>
+  <rect width="2400" height="1560" fill="#f6f3ec"/>
+  <rect width="2400" height="112" fill="#161513"/>
+  <text x="56" y="62" fill="#ffffff" font-size="34" font-weight="700">Delivery Graph</text>
+  <text x="56" y="94" fill="#c4bcb0" font-size="16">System architecture</text>
+  <text x="2344" y="66" fill="#c4bcb0" font-size="15" text-anchor="end">Hybrid RAG  ·  Node.js 22  ·  React 19  ·  SQLite</text>
+
+  <text x="48" y="168" fill="#0f5c56" font-size="13" font-weight="700">01</text>
+  <text x="48" y="192" font-size="14" font-weight="700" letter-spacing="0.8">CLIENT</text>
+  <rect x="248" y="136" width="2096" height="214" rx="16" fill="#ffffff" stroke="#d6cec4" stroke-width="1.75"/>
+  <text x="276" y="178" font-size="22" font-weight="700">Web application</text>
+  <text x="276" y="210" fill="#605a52" font-size="16">React 19. The browser calls this server only. It never calls a model on its own.</text>
+
+  <g font-size="16">
+    <rect x="276" y="232" width="395" height="96" rx="12" fill="#faf8f4" stroke="#d6cec4" stroke-width="1.75"/>
+    <text x="294" y="272" font-size="18" font-weight="700">Ask</text>
+    <text x="294" y="300" fill="#605a52" font-size="14">Question, then a cited answer</text>
+
+    <rect x="687" y="232" width="395" height="96" rx="12" fill="#faf8f4" stroke="#d6cec4" stroke-width="1.75"/>
+    <text x="705" y="272" font-size="18" font-weight="700">Graph</text>
+    <text x="705" y="300" fill="#605a52" font-size="14">Records and the links between them</text>
+
+    <rect x="1098" y="232" width="395" height="96" rx="12" fill="#faf8f4" stroke="#d6cec4" stroke-width="1.75"/>
+    <text x="1116" y="272" font-size="18" font-weight="700">Registry</text>
+    <text x="1116" y="300" fill="#605a52" font-size="14">Decisions, risks, and lessons</text>
+
+    <rect x="1509" y="232" width="395" height="96" rx="12" fill="#faf8f4" stroke="#d6cec4" stroke-width="1.75"/>
+    <text x="1527" y="272" font-size="18" font-weight="700">Ingest</text>
+    <text x="1527" y="300" fill="#605a52" font-size="14">Add a note to the record</text>
+
+    <rect x="1920" y="232" width="396" height="96" rx="12" fill="#faf8f4" stroke="#d6cec4" stroke-width="1.75"/>
+    <text x="1938" y="272" font-size="18" font-weight="700">Evaluation</text>
+    <text x="1938" y="300" fill="#605a52" font-size="14">Run the fixed question set</text>
+  </g>
+
+  <line x1="1296" y1="350" x2="1296" y2="376" stroke="#0f5c56" stroke-width="2.25" stroke-linecap="round"/>
+  <polygon points="1296,392 1288,376 1304,376" fill="#0f5c56"/>
+
+  <text x="48" y="428" fill="#0f5c56" font-size="13" font-weight="700">02</text>
+  <text x="48" y="452" font-size="14" font-weight="700" letter-spacing="0.6">APPLICATION</text>
+  <rect x="248" y="396" width="2096" height="268" rx="16" fill="#ffffff" stroke="#d6cec4" stroke-width="1.75"/>
+  <text x="276" y="438" font-size="22" font-weight="700">One Node.js process</text>
+  <text x="276" y="470" fill="#605a52" font-size="16">Hono is the API. In production the same process also serves the built page on PORT.</text>
+
+  <g class="mono" font-size="15">
+    <text x="276" y="522" fill="#0f5c56" font-weight="700">POST</text>
+    <text x="350" y="522">/api/retrieve</text>
+    <text x="620" y="522" class="sans" fill="#605a52" font-family="Segoe UI, Arial, sans-serif" font-size="14">Search the record</text>
+
+    <text x="276" y="558" fill="#0f5c56" font-weight="700">POST</text>
+    <text x="350" y="558">/api/answer</text>
+    <text x="620" y="558" fill="#605a52" font-family="Segoe UI, Arial, sans-serif" font-size="14">Answer from that search only</text>
+
+    <text x="276" y="594" fill="#0f5c56" font-weight="700">POST</text>
+    <text x="350" y="594">/api/documents</text>
+    <text x="620" y="594" fill="#605a52" font-family="Segoe UI, Arial, sans-serif" font-size="14">Save a new note</text>
+
+    <text x="276" y="630" fill="#0f5c56" font-weight="700">POST</text>
+    <text x="350" y="630">/api/evaluate</text>
+    <text x="620" y="630" fill="#605a52" font-family="Segoe UI, Arial, sans-serif" font-size="14">Score the question set</text>
+
+    <text x="980" y="522" fill="#0f5c56" font-weight="700">GET</text>
+    <text x="1040" y="522">/api/graph</text>
+    <text x="1288" y="522" fill="#605a52" font-family="Segoe UI, Arial, sans-serif" font-size="14">Records and links for the map</text>
+
+    <text x="980" y="558" fill="#0f5c56" font-weight="700">GET</text>
+    <text x="1040" y="558">/api/nodes/:id</text>
+    <text x="1288" y="558" fill="#605a52" font-family="Segoe UI, Arial, sans-serif" font-size="14">One record and its sources</text>
+
+    <text x="980" y="594" fill="#0f5c56" font-weight="700">GET</text>
+    <text x="1040" y="594">/api/records</text>
+    <text x="1288" y="594" fill="#605a52" font-family="Segoe UI, Arial, sans-serif" font-size="14">Registry list</text>
+
+    <text x="980" y="630" fill="#0f5c56" font-weight="700">GET</text>
+    <text x="1040" y="630">/api/health</text>
+    <text x="1288" y="630" fill="#605a52" font-family="Segoe UI, Arial, sans-serif" font-size="14">Process, model, embeddings</text>
+  </g>
+
+  <rect x="1576" y="496" width="740" height="140" rx="12" fill="#e8f2f0" stroke="#0f5c56" stroke-width="2"/>
+  <text x="1600" y="540" fill="#0f5c56" font-size="18" font-weight="700">Search, then answer</text>
+  <text x="1600" y="576" font-size="16">The answer call must send the id from search.</text>
+  <text x="1600" y="602" font-size="16">No route sends a question straight to a model.</text>
+
+  <line x1="1296" y1="664" x2="1296" y2="690" stroke="#0f5c56" stroke-width="2.25" stroke-linecap="round"/>
+  <polygon points="1296,706 1288,690 1304,690" fill="#0f5c56"/>
+
+  <text x="48" y="742" fill="#0f5c56" font-size="13" font-weight="700">03</text>
+  <text x="48" y="766" font-size="14" font-weight="700" letter-spacing="0.6">RETRIEVAL</text>
+  <rect x="248" y="710" width="1004" height="430" rx="16" fill="#ffffff" stroke="#d6cec4" stroke-width="1.75"/>
+  <rect x="1340" y="710" width="1004" height="430" rx="16" fill="#ffffff" stroke="#d6cec4" stroke-width="1.75"/>
+
+  <circle cx="286" cy="748" r="14" fill="#0f5c56"/>
+  <text x="286" y="753" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <text x="312" y="754" font-size="20" font-weight="700">Search</text>
+  <text x="312" y="784" class="mono" fill="#0f5c56" font-size="15">POST  /api/retrieve</text>
+  <text x="280" y="836" fill="#0f5c56" font-size="14" font-weight="700">1</text>
+  <text x="312" y="836" font-size="16">Match the longest project and record names in the question.</text>
+  <text x="280" y="894" fill="#0f5c56" font-size="14" font-weight="700">2</text>
+  <text x="312" y="894" font-size="16">Rank passages with BM25.</text>
+  <text x="280" y="952" fill="#0f5c56" font-size="14" font-weight="700">3</text>
+  <text x="312" y="952" font-size="16">Walk the graph two hops from the matched records.</text>
+  <text x="280" y="1010" fill="#0f5c56" font-size="14" font-weight="700">4</text>
+  <text x="312" y="1010" font-size="16">Fuse the lists. A replaced decision outranks a shared project.</text>
+  <text x="280" y="1068" fill="#0f5c56" font-size="14" font-weight="700">5</text>
+  <text x="312" y="1068" font-size="16">If leftover question words are missing from the top passages, refuse.</text>
+
+  <circle cx="1378" cy="748" r="14" fill="#0f5c56"/>
+  <text x="1378" y="753" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">2</text>
+  <text x="1404" y="754" font-size="20" font-weight="700">Answer</text>
+  <text x="1404" y="784" class="mono" fill="#0f5c56" font-size="15">POST  /api/answer</text>
+  <text x="1372" y="836" fill="#0f5c56" font-size="14" font-weight="700">1</text>
+  <text x="1404" y="836" font-size="16">Load only the passages saved for that search id.</text>
+  <text x="1372" y="894" fill="#0f5c56" font-size="14" font-weight="700">2</text>
+  <text x="1404" y="894" font-size="16">By default, copy sentences from those passages.</text>
+  <text x="1372" y="952" fill="#0f5c56" font-size="14" font-weight="700">3</text>
+  <text x="1404" y="952" font-size="16">A model may write the prose only when a key is set.</text>
+  <text x="1372" y="1010" fill="#0f5c56" font-size="14" font-weight="700">4</text>
+  <text x="1404" y="1010" font-size="16">Drop any sentence that has no real passage id.</text>
+  <text x="1372" y="1068" fill="#0f5c56" font-size="14" font-weight="700">5</text>
+  <text x="1404" y="1068" font-size="16">If nothing cited remains, keep the copied sentences.</text>
+
+  <text x="1296" y="888" fill="#0f5c56" font-size="13" font-weight="700" text-anchor="middle">retrieval id</text>
+  <line x1="1264" y1="910" x2="1316" y2="910" stroke="#0f5c56" stroke-width="2.25" stroke-linecap="round"/>
+  <polygon points="1332,910 1316,902 1316,918" fill="#0f5c56"/>
+
+  <line x1="1296" y1="1140" x2="1296" y2="1166" stroke="#0f5c56" stroke-width="2.25" stroke-linecap="round"/>
+  <polygon points="1296,1182 1288,1166 1304,1166" fill="#0f5c56"/>
+
+  <text x="48" y="1218" fill="#0f5c56" font-size="13" font-weight="700">04</text>
+  <text x="48" y="1242" font-size="14" font-weight="700" letter-spacing="0.8">DATA</text>
+  <rect x="248" y="1186" width="1288" height="250" rx="16" fill="#ffffff" stroke="#d6cec4" stroke-width="1.75"/>
+  <text x="276" y="1230" font-size="22" font-weight="700">SQLite</text>
+  <text x="276" y="1262" fill="#0f5c56" font-size="15">node:sqlite  ·  the system of record</text>
+  <text x="276" y="1310" font-size="16">Records, links, documents, passages, and saved searches.</text>
+  <text x="276" y="1350" font-size="16">BM25 and the link lists are rebuilt in memory when the process starts.</text>
+  <text x="276" y="1390" font-size="16">The sample story loads on first start. It is not the live office database.</text>
+
+  <rect x="1564" y="1186" width="780" height="250" rx="16" fill="#faf8f4" stroke="#d6cec4" stroke-width="1.75" stroke-dasharray="8 6"/>
+  <text x="1592" y="1230" font-size="22" font-weight="700">Optional model</text>
+  <text x="1592" y="1262" fill="#8c4428" font-size="15">Not required for a correct answer</text>
+  <text x="1592" y="1310" font-size="16">OpenAI-compatible API, only when a key and model name are set.</text>
+  <text x="1592" y="1350" font-size="16">Embeddings can add a third ranked list. They are off by default.</text>
+  <text x="1592" y="1390" font-size="16">The citation check still runs after the model writes.</text>
+
+  <rect y="1468" width="2400" height="92" fill="#161513"/>
+  <text x="56" y="1502" fill="#0f5c56" font-size="13" font-weight="700" letter-spacing="0.8">REQUEST PATH</text>
+  <text x="56" y="1534" fill="#ffffff" font-size="16">Question   →   POST /api/retrieve   →   retrieval id   →   POST /api/answer   →   cited answer, or a refusal</text>
+</svg>
