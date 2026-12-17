@@ -1,0 +1,40 @@
+{
+  "name": "delivery-graph",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:web": "vite",
+    "dev:api": "tsx src/server/index.ts",
+    "dev": "concurrently -k -n web,api -c cyan,magenta npm:dev:web npm:dev:api",
+    "build": "tsc -p tsconfig.server.json && vite build",
+    "start": "node dist/server/index.js",
+    "test": "tsx --test tests/bm25.test.ts tests/retrieve.test.ts tests/answer.test.ts tests/ingest.test.ts tests/store.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.6",
+    "d3-force": "^3.0.0",
+    "hono": "^4.10.7",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/d3-force": "^3.0.10",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "concurrently": "^9.2.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
